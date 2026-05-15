@@ -4,10 +4,19 @@ Website for **Pancharatan** bakery, Sultan Bazaar, Hyderabad.
 
 ## Vercel deploy
 
-1. Import this repo on [Vercel](https://vercel.com).
-2. Set **Root Directory** to `web`.
-3. Build: `npm run build` · Output: `dist`.
-4. After deploy, update `web/public/robots.txt` and `web/public/sitemap.xml` with your live domain.
+**Option A (recommended)** — leave **Root Directory** empty (repo root). Root `vercel.json` builds `web/` automatically.
+
+**Option B** — set **Root Directory** to `web` (uses `web/vercel.json`).
+
+| Setting | Value |
+|--------|--------|
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` (only when Root = `web`) |
+
+If you see `404 NOT_FOUND`, redeploy after pulling latest — SPA rewrites must be active. Test `/` first, then `/menu`.
+
+After deploy, update `web/public/robots.txt`, `web/public/sitemap.xml`, and `canonical` in `web/index.html` with your live URL.
 
 ## Local dev
 
